@@ -1,0 +1,109 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.whySection {
+  background-color: $dark;
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba($white, 0.05);
+}
+
+.header {
+  max-width: 800px;
+  margin-bottom: 4rem;
+}
+
+.tagline {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: $primary;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: $font-section-title;
+  font-weight: 800;
+  line-height: 1.1;
+  color: $white;
+}
+
+/* Grid Layout */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  background: $dark-light;
+  border: 1px solid rgba($white, 0.05);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: $transition-smooth;
+  
+  &:hover {
+    border-color: rgba($white, 0.15);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    
+    .iconBox {
+      transform: scale(1.1) rotate(5deg);
+      background: var(--accent-color);
+      color: $dark;
+      box-shadow: 0 0 20px var(--accent-color);
+    }
+    
+    .cardBorderGlow {
+      opacity: 0.15;
+    }
+  }
+}
+
+.iconBox {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: rgba($white, 0.03);
+  border: 1px solid rgba($white, 0.1);
+  color: var(--accent-color);
+  @include flex-center;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  transition: $transition-smooth;
+}
+
+.cardTitle {
+  font-family: $font-display;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: $white;
+  margin-bottom: 1rem;
+}
+
+.cardDesc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: $gray;
+}
+
+.cardBorderGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(255,255,255,0.06), transparent 40%);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}

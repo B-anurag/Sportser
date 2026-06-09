@@ -1,0 +1,295 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  z-index: $z-nav;
+  background: transparent;
+  transition: $transition-smooth;
+  border-bottom: 1px solid rgba($white, 0);
+  
+  &.scrolled {
+    height: 70px;
+    @include glass-navbar;
+  }
+}
+
+.navContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  
+  @include tablet {
+    padding: 0 3rem;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  .logoStar {
+    width: 24px;
+    height: 24px;
+    filter: drop-shadow(0 0 5px rgba($primary, 0.5));
+    animation: rotateStar 10s linear infinite;
+  }
+  
+  .logoText {
+    font-family: $font-display;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: $white;
+    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    
+    span {
+      font-family: $font-primary;
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: $primary;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+  }
+}
+
+.navMenu {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+  
+  @include desktop {
+    display: flex;
+  }
+}
+
+.navLink {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: $white;
+  padding: 0.5rem 0;
+  
+  &:hover {
+    color: $primary;
+    
+    .underline {
+      width: 100%;
+      left: 0;
+    }
+  }
+  
+  .underline {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: $primary;
+    transition: $transition-smooth;
+  }
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.phoneBtn {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  color: $white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  
+  @include tablet {
+    display: flex;
+  }
+  
+  .phoneIcon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba($white, 0.05);
+    border: 1px solid rgba($white, 0.1);
+    @include flex-center;
+    transition: $transition-fast;
+    
+    svg {
+      color: $primary;
+    }
+  }
+  
+  &:hover {
+    color: $primary;
+    .phoneIcon {
+      background: $primary;
+      border-color: $primary;
+      svg {
+        color: $dark;
+      }
+    }
+  }
+}
+
+.ctaBtn {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  background: $primary;
+  color: $dark;
+  padding: 0.65rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: $transition-smooth;
+  
+  .ctaArrow {
+    font-size: 1.1rem;
+    transition: $transition-smooth;
+  }
+  
+  &:hover {
+    box-shadow: 0 0 15px rgba($primary, 0.4);
+    transform: translateY(-2px);
+    
+    .ctaArrow {
+      transform: translate(2px, -2px);
+    }
+  }
+  
+  @include tablet {
+    display: flex;
+  }
+}
+
+.hamburger {
+  display: flex;
+  color: $white;
+  transition: $transition-fast;
+  z-index: 101;
+  padding: 0.5rem;
+  
+  &:hover {
+    color: $primary;
+  }
+  
+  @include desktop {
+    display: none;
+  }
+}
+
+/* Mobile Navigation Drawer */
+.mobileDrawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba($dark, 0.98);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-100%);
+  transition: transform 0.6s cubic-bezier(0.85, 0, 0.15, 1);
+  
+  &.mobileOpen {
+    transform: translateY(0);
+  }
+}
+
+.mobileDrawerContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  padding: 2rem;
+}
+
+.mobileNavLink {
+  font-family: $font-display;
+  font-size: 2rem;
+  font-weight: 700;
+  color: $white;
+  transition: $transition-fast;
+  
+  &:hover {
+    color: $primary;
+    transform: scale(1.1);
+  }
+}
+
+.mobileDrawerActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 300px;
+}
+
+.mobilePhoneBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: $white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  
+  svg {
+    color: $primary;
+  }
+  
+  &:hover {
+    color: $primary;
+  }
+}
+
+.mobileCtaBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: $primary;
+  color: $dark;
+  padding: 1rem;
+  border-radius: 50px;
+  font-weight: 700;
+  text-transform: uppercase;
+  
+  &:hover {
+    background: $white;
+  }
+}
+
+@keyframes rotateStar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,36 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.marqueeWrapper {
+  width: 100vw;
+  background: $primary;
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  padding: 1.5rem 0;
+  border-top: 2px solid $dark;
+  border-bottom: 2px solid $dark;
+  position: relative;
+  z-index: 5;
+  transform: rotate(-1.5deg) scale(1.02); // Modern skewed look
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  margin-top: -10px;
+  margin-bottom: -10px;
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marqueeText {
+  font-family: $font-display;
+  font-size: clamp(1.5rem, 3.5vw, 3rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: $dark;
+  letter-spacing: 2px;
+  display: inline-block;
+  padding-right: 2rem;
+}

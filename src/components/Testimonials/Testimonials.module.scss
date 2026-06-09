@@ -1,0 +1,152 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.testimonialsSection {
+  background-color: $dark;
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba($white, 0.05);
+  padding-bottom: 7rem !important; // spacing for pagination bullets
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: $primary;
+  letter-spacing: 2px;
+}
+
+.title {
+  font-size: $font-section-title;
+  font-weight: 800;
+  line-height: 1.1;
+  color: $white;
+}
+
+/* Slider / Carousel Wrapper */
+.sliderWrapper {
+  width: 100%;
+}
+
+.swiperContainer {
+  padding-bottom: 3.5rem !important; // pagination space
+}
+
+.swiperSlide {
+  height: auto; // let cards stretch to match tallest slide
+}
+
+.testCard {
+  background: $dark-light;
+  border: 1px solid rgba($white, 0.05);
+  border-radius: 24px;
+  padding: 3rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: $transition-smooth;
+  
+  &:hover {
+    border-color: rgba($primary, 0.2);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  }
+}
+
+.stars {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 2rem;
+}
+
+.starIcon {
+  color: $primary;
+  fill: $primary;
+  font-size: 1.1rem;
+}
+
+.quoteText {
+  font-family: $font-primary;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.6;
+  color: $white;
+  margin-bottom: 2.5rem;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.clientMeta {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  border-top: 1px solid rgba($white, 0.05);
+  padding-top: 2rem;
+}
+
+.clientImg {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid $primary;
+}
+
+.clientDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.clientName {
+  font-family: $font-display;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: $white;
+}
+
+.clientCompany {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $primary;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Custom Swiper Pagination Bullets (nested classes mapped globally) */
+:global {
+  .swiper-pagination-bullets {
+    bottom: 0px !important;
+  }
+}
+
+.bullet {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba($white, 0.2);
+  margin: 0 6px;
+  cursor: pointer;
+  transition: $transition-fast;
+  
+  &:hover {
+    background: $primary;
+  }
+}
+
+.activeBullet {
+  width: 28px;
+  border-radius: 5px;
+  background: $primary;
+  box-shadow: 0 0 10px rgba($primary, 0.4);
+}

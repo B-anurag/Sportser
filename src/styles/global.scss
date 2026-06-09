@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap');
+@import 'variables';
+@import 'mixins';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Lenis Smooth Scroll Core Styles */
+html {
+  scroll-behavior: initial;
+}
+
+html, body {
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  background-color: $dark;
+  color: $white;
+  font-family: $font-primary;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: 800;
+  line-height: 1.1;
+  color: $white;
+}
+
+p {
+  font-family: $font-primary;
+  font-size: $font-body;
+  color: $gray;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: $transition-fast;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: $font-primary;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $dark;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba($white, 0.15);
+  border-radius: 4px;
+  
+  &:hover {
+    background: $primary;
+  }
+}
+
+/* Utility Classes */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  
+  @include tablet {
+    padding: 0 3rem;
+  }
+  
+  @include desktop {
+    padding: 0 5rem;
+  }
+}
+
+.text-stroke {
+  @include text-stroke($white, 1px);
+}
+
+.text-stroke-primary {
+  @include text-stroke($primary, 1px);
+}
+
+.neon-glow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  color: $white;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid rgba($white, 0.2);
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: $transition-smooth;
+  position: relative;
+  overflow: hidden;
+
+  .btn-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $white;
+    color: $dark;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    transition: $transition-smooth;
+    
+    svg {
+      transition: $transition-smooth;
+    }
+  }
+
+  &:hover {
+    border-color: $primary;
+    box-shadow: 0 0 15px rgba($primary, 0.3);
+    color: $dark;
+    background: $primary;
+    
+    .btn-arrow {
+      background: $dark;
+      color: $primary;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+/* Section Spacing */
+section {
+  padding: 5rem 0;
+  position: relative;
+  overflow: hidden;
+  
+  @include tablet {
+    padding: 8rem 0;
+  }
+}
+
+/* Lenis scroll styles */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}

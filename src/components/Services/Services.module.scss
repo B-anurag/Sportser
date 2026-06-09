@@ -1,0 +1,205 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.servicesSection {
+  background-color: $dark;
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba($white, 0.05);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 4rem;
+  
+  @include tablet {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.titleWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tagline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  .tagStar {
+    width: 16px;
+    height: 16px;
+    filter: drop-shadow(0 0 3px rgba($primary, 0.5));
+  }
+  
+  span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: $primary;
+    letter-spacing: 2px;
+  }
+}
+
+.title {
+  font-size: $font-section-title;
+  font-weight: 800;
+  line-height: 1.1;
+  color: $white;
+}
+
+.allServicesBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid rgba($white, 0.2);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: $transition-smooth;
+  
+  .btnArrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: $primary;
+    color: $dark;
+    @include flex-center;
+    transition: $transition-smooth;
+    font-size: 1.1rem;
+  }
+  
+  &:hover {
+    border-color: $primary;
+    box-shadow: 0 0 15px rgba($primary, 0.2);
+    
+    .btnArrow {
+      transform: rotate(45deg);
+    }
+  }
+}
+
+/* Services Grid Layout */
+.gridContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  background: $dark-light;
+  border: 1px solid rgba($white, 0.05);
+  border-radius: 20px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 480px;
+  overflow: hidden;
+  position: relative;
+  transition: $transition-smooth;
+  
+  &:hover {
+    border-color: rgba($primary, 0.3);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    
+    .cardImg {
+      transform: scale(1.08);
+    }
+    
+    .arrowIcon {
+      background: $white;
+      color: $dark;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cardTitle {
+  font-size: $font-card-title;
+  font-weight: 800;
+  line-height: 1.2;
+  color: $white;
+  max-width: 80%;
+}
+
+.arrowIcon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: $primary;
+  color: $dark;
+  @include flex-center;
+  font-size: 1.3rem;
+  transition: $transition-smooth;
+  flex-shrink: 0;
+}
+
+.cardDesc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: $gray;
+  margin-bottom: 2rem;
+  max-width: 90%;
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: auto;
+  position: relative;
+}
+
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: $transition-smooth;
+}
+
+/* Featured Card Styles */
+.featuredCard {
+  background: $secondary;
+  border-color: rgba($white, 0.1);
+  box-shadow: 0 15px 35px rgba($secondary, 0.2);
+  
+  .cardTitle {
+    color: $white;
+  }
+  
+  .cardDesc {
+    color: rgba($white, 0.8);
+  }
+  
+  &:hover {
+    border-color: rgba($primary, 0.5);
+    box-shadow: 0 15px 40px rgba($secondary, 0.4), 0 0 20px rgba($primary, 0.2);
+    
+    .arrowIcon {
+      background: $primary;
+      color: $dark;
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@import 'variables';
+
+// Breakpoints
+$breakpoint-mobile: 480px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-large: 1440px;
+
+@mixin mobile {
+  @media (max-width: #{$breakpoint-tablet - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: #{$breakpoint-tablet}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$breakpoint-desktop}) {
+    @content;
+  }
+}
+
+@mixin large-desktop {
+  @media (min-width: #{$breakpoint-large}) {
+    @content;
+  }
+}
+
+// Glassmorphism
+@mixin glass-navbar {
+  background: rgba($dark, 0.6);
+  backdrop-filter: blur(15px) saturate(180%);
+  -webkit-backdrop-filter: blur(15px) saturate(180%);
+  border-bottom: 1px solid rgba($white, 0.08);
+}
+
+@mixin glass-card {
+  background: rgba($white, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba($white, 0.05);
+}
+
+// Hover effects
+@mixin hover-glow-border {
+  border-color: rgba($primary, 0.2);
+  box-shadow: 0 0 15px rgba($primary, 0.1);
+}
+
+// Flexbox Center
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Text Stroke (Outline text)
+@mixin text-stroke($stroke-color: $white, $stroke-width: 1px) {
+  color: transparent;
+  -webkit-text-stroke: $stroke-width $stroke-color;
+  text-shadow: none;
+}
